@@ -5,6 +5,9 @@
 Control the white square (he doesn't have a name yet) with your cursor or finger to dodge all types of attack and survive as long as you can!
 If you get over 30 seconds then you're GREAT!
 
+There's a known bug for the BGM where you need to interact (click or touch) with the page once before the 3 seconds start countdown ends to make the BGM work.
+I don't really know how to fix this, it's confusing...
+
 ## Credits
 - Game Engine: [KAPLAY.js](https://kaplayjs.com)
 - Background Music: [Arcade Rush](https://pixabay.com/music/synthwave-arcade-rush-584113/) by [kissan4](https://pixabay.com/users/kissan4-10387284/) (from Pixabay)

@@ -1,5 +1,5 @@
 // KAPLAY Initialization
-import kaplay from "./assets/libraries/kaplay.mjs";
+import kaplay from "./assets/kaplay.mjs";
 const k = kaplay({
   canvas: document.getElementById("canvas"),
   background: "#18111b",
@@ -9,7 +9,7 @@ const k = kaplay({
 
 // Background Music
 let bgm = null;
-k.loadSound("bgm", "./assets/sfxs/arcade-rush.mp3");
+k.loadSound("bgm", "./assets/arcade-rush.mp3");
 
 function playBGM() {
   if (bgm) return;
@@ -18,6 +18,9 @@ function playBGM() {
     volume: 0.5
   });
 }
+
+// Cursor
+k.setCursor("url('./assets/cursor.png') 0 0, auto");
 
 // Game Scene
 k.scene("game", () => {
@@ -165,7 +168,7 @@ k.scene("game", () => {
     isPlaying = true;
     let pastMoves = [];
     
-    k.loop(1.5, () => {
+    k.loop(1.3, () => {
       let rand = k.randi(1, 4);
       
       // To prevent same move appear three times in a row
