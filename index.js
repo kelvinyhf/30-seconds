@@ -327,7 +327,7 @@ k.scene("game", () => {
               chaser.flashTimer += k.dt();
               if (chaser.flashTimer >= 0.25 && chaser.state !== "fade") {
                 chaser.flashTimer = 0;
-                chaser.opacity = chaser.opacity === 0.75 ? chaser.opacity = 1 : chaser.opacity = 0.75;
+                chaser.opacity = chaser.opacity === 0.75 ? 1 : 0.75;
               }
               
             });
@@ -404,7 +404,7 @@ k.scene("game", () => {
     k.wait(0.5, () => {
       fadeOverlay.onUpdate(() => {
         fadeOverlay.opacity += 0.75 * k.dt();
-        if (fadeOverlay.opacity >= 2) {
+        if (fadeOverlay.opacity >= 1.5) {
           k.go("game");
         }
       });

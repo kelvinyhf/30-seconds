@@ -2,9 +2,8 @@
 **Ragebait warning!** This game is intentionally made to be CHAOTIC, UNBALANCED, and EXTREMELY DIFFICULT!
 
 ## How to Play
-Control the white square (he doesn't have a name yet) with your cursor or finger to dodge all types of attack and survive as long as you can!
+Control the white square with your cursor or finger to dodge all types of attack and survive as long as you can!
 If you get over 30 seconds then you're GREAT!
-(There are currently 4 types of attacks)
 
 There's a known bug for the BGM where you need to interact (click or touch) with the page once before the 3 seconds start countdown ends to make the BGM work.
 I don't really know how to fix this, it's confusing...
