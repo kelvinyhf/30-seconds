@@ -211,14 +211,14 @@ k.scene("game", () => {
             // Fade in
             beam.onUpdate(() => {
               if (beam.state === "warn") {
-                beam.opacity += 0.5 * k.dt();
+                beam.opacity += 0.75 * k.dt();
                 
-                // 1 second of attack
+                // 0.75 second of attack
                 if (beam.opacity >= 0.75) {
                   beam.color = k.Color.fromHex("#e5484d");
                   beam.state = "attack";
                   k.shake(1);
-                  k.wait(1, () => {
+                  k.wait(0.75, () => {
                     beam.state = "fade";
                   });
                 }
@@ -262,12 +262,12 @@ k.scene("game", () => {
             if (beam.state === "warn") {
               beam.opacity += 0.5 * k.dt();
               
-              // 1 seconds of attack
+              // 0.75 seconds of attack
               if (beam.opacity >= 0.75) {
                 beam.color = k.Color.fromHex("#e5484d");
                 beam.state = "attack";
                 beam.speed = 140;
-                k.wait(1, () => {
+                k.wait(0.75, () => {
                   beam.state = "fade";
                 });
               }
@@ -359,16 +359,8 @@ k.scene("game", () => {
               k.anchor("center"),
               k.color("#ffffff"),
               k.opacity(0),
-              k.area(),
               { state: "warn" }
             ]);
-            
-            // When collided and is active, destroy Starr
-            bomb.onCollideUpdate("starr", () => {
-              if (bomb.state === "attack") {
-                starr.destroy();
-              }
-            });
             
             // Attack warning
             bomb.onUpdate(() => {
@@ -386,6 +378,11 @@ k.scene("game", () => {
                     bomb.state = "fade";
                   });
                 }
+                
+              } else if (bomb.state === "attack" && bomb.pos.dist(starr.pos) <= bomb.radius) {
+                
+                // Used dist calculation to fix the collision bug
+                starr.destroy();
                 
               } else if (bomb.state === "fade") {
                 fadeOut(bomb);

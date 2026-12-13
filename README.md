@@ -1,6 +1,12 @@
 # 30 Seconds
 **Ragebait warning!** This game is intentionally made to be CHAOTIC, UNBALANCED, and EXTREMELY DIFFICULT!
 
+## REVIEWERS PLS READ!!!
+I mentioned I worked 6 hours on this game but in fact my Hackatime only tracked 16 mins is becuase **I mainly code in my phone IDE without Hackatime available**!
+Why? I can only get access to my laptop at weekend.. that 16 mins is for the gameplay balance of pc and mouse
+
+![Me coding in my phone](./assets/coding.jpeg)
+
 ## How to Play
 Control the white square with your cursor or finger to dodge all types of attack and survive as long as you can!
 If you get over 30 seconds then you're GREAT!
