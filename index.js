@@ -2,8 +2,10 @@
 import kaplay from "./assets/kaplay.mjs";
 const k = kaplay({
   canvas: document.getElementById("canvas"),
+  width: Math.min(window.innerWidth, window.innerHeight),
+  height: window.innerHeight,
+  letterbox: true,
   background: "#18111b",
-  fullscreen: true,
   global: false
 });
 
@@ -112,6 +114,8 @@ k.scene("game", () => {
       moved = true;
     }
     starr.pos = k.lerp(starr.pos, mousePos, 0.15);
+    starr.pos.x = k.clamp(mousePos.x, 0, k.width());
+    starr.pos.y = k.clamp(mousePos.y, 0, k.height());
   });
   
   const redOverlay = k.add([
@@ -136,8 +140,8 @@ k.scene("game", () => {
   let survivedTime = 0;
   let isPlaying = false;
   const timerText = k.add([
-    k.text("0.00s", { size: 16 }),
-    k.pos(k.width() - 20, 20),
+    k.text("0.00s", { size: 20 }),
+    k.pos(k.width() - 25, 25),
     k.anchor("topright"),
     k.color("#ffffff"),
     k.z(97)
