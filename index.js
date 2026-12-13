@@ -108,14 +108,15 @@ k.scene("game", () => {
   starr.onUpdate(() => {
     const mousePos = k.mousePos();
     starr.angle += 540 * k.dt();
+    
     if (mousePos.x === 0 && mousePos.y === 0 && !moved) {
       return;
     } else {
       moved = true;
     }
-    starr.pos = k.lerp(starr.pos, mousePos, 0.15);
-    starr.pos.x = k.clamp(mousePos.x, 0, k.width());
-    starr.pos.y = k.clamp(mousePos.y, 0, k.height());
+    
+    const targetPos = k.vec2(k.clamp(mousePos.x, 0, k.width()), k.clamp(mousePos.y, 0, k.height()));
+    starr.pos = k.lerp(starr.pos, targetPos, 0.15);
   });
   
   const redOverlay = k.add([
@@ -158,11 +159,11 @@ k.scene("game", () => {
   });
   
   // Moves and functions
-  function beamFadeOut(beam) {
-    beam.color = k.Color.fromHex("#ffffff");
-    beam.onUpdate(() => {
-      beam.opacity -= 1 * k.dt();
-      if (beam.opacity <= 0) beam.destroy();
+  function fadeOut(move) {
+    move.color = k.Color.fromHex("#ffffff");
+    move.onUpdate(() => {
+      move.opacity -= 1 * k.dt();
+      if (move.opacity <= 0) move.destroy();
     });
   }
   
@@ -173,11 +174,11 @@ k.scene("game", () => {
     let pastMoves = [];
     
     k.loop(1.3, () => {
-      let rand = k.randi(1, 4);
+      let rand = k.randi(1, 5);
       
       // To prevent same move appear three times in a row
       while (pastMoves[0] === rand && pastMoves[1] === rand) {
-        rand = k.randi(1, 4);
+        rand = k.randi(1, 5);
       }
       pastMoves.unshift(rand);
       
@@ -223,7 +224,7 @@ k.scene("game", () => {
                 }
                 
               } else if (beam.state === "fade") {
-                beamFadeOut(beam);
+                fadeOut(beam);
               }
             });
             
@@ -275,7 +276,7 @@ k.scene("game", () => {
               k.shake(0.2);
               beam.move(dir.scale(90));
             } else if (beam.state === "fade") {
-              beamFadeOut(beam);
+              fadeOut(beam);
             }
           });
           
@@ -339,6 +340,56 @@ k.scene("game", () => {
             // 3 seconds of chasing time
             k.wait(3, () => {
               chaser.state = "fade";
+            });
+            
+          });
+        }
+        
+      } else if (rand === 4) {
+        
+        // 4. Bomb Explosions
+        for (let i = 0; i < k.randi(15, 20); i++) {
+          k.wait(i * 0.15, () => {
+            
+            // Spawn bomb
+            const range = k.rand(50, 100);
+            const bomb = k.add([
+              k.circle(0),
+              k.pos(k.rand(0, k.width()), k.rand(0, k.height())),
+              k.anchor("center"),
+              k.color("#ffffff"),
+              k.opacity(0),
+              k.area(),
+              { state: "warn" }
+            ]);
+            
+            // When collided and is active, destroy Starr
+            bomb.onCollideUpdate("starr", () => {
+              if (bomb.state === "attack") {
+                starr.destroy();
+              }
+            });
+            
+            // Attack warning
+            bomb.onUpdate(() => {
+              if (bomb.state === "warn") {
+                bomb.opacity += 0.5 * k.dt();
+                bomb.radius += range * k.dt();
+                
+                // A flash of attack
+                if (bomb.opacity >= 0.5 && bomb.radius >= range) {
+                  bomb.opacity = 0.75;
+                  bomb.color = k.Color.fromHex("#e5484d");
+                  bomb.state = "attack";
+                  k.shake(1);
+                  k.wait(0.1, () => {
+                    bomb.state = "fade";
+                  });
+                }
+                
+              } else if (bomb.state === "fade") {
+                fadeOut(bomb);
+              }
             });
             
           });
